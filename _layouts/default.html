@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'zh-Hant' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% assign meta_title = page.og_title | default: page.title | default: site.title %}
+  {% assign meta_desc = page.description | default: site.description %}
+  {% assign meta_url = page.url | absolute_url %}
+
+  <title>{{ meta_title | escape }}</title>
+  {% if meta_desc %}
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% endif %}
+  <link rel="canonical" href="{{ meta_url }}">
+
+  <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  {% if meta_desc %}
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  {% endif %}
+  {% if page.image %}
+  <meta property="og:image" content="{{ page.image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% endif %}
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ meta_title | escape }}">
+  {% if meta_desc %}
+  <meta name="twitter:description" content="{{ meta_desc | escape }}">
+  {% endif %}
+  {% if page.image %}
+  <meta name="twitter:image" content="{{ page.image }}">
+  {% endif %}
+
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #16181c;
+      --text: #e6eaf0;
+      --heading: #ffffff;
+      --muted: #b8c2d0;
+      --link: #58a6ff;
+      --link-hover: #79c0ff;
+      --border: #2c313c;
+      --quote-border: #4c566a;
+      --surface: #22252a;
+      --surface-border: #333842;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #fafaf9;
+      --text: #1f2328;
+      --heading: #111315;
+      --muted: #57606a;
+      --link: #0969da;
+      --link-hover: #0550ae;
+      --border: #d8dee4;
+      --quote-border: #8c959f;
+      --surface: #f0f2f5;
+      --surface-border: #d0d7de;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    main {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .theme-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    #theme-toggle {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+      opacity: 0.75;
+      transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #theme-toggle:hover,
+    #theme-toggle:focus-visible {
+      opacity: 1;
+      color: var(--heading);
+      border-color: var(--quote-border);
+      outline: none;
+    }
+
+    h1, h2, h3, h4, h5, h6, strong, th {
+      color: var(--heading);
+    }
+
+    h1 {
+      font-size: 1.85em;
+      line-height: 1.35;
+      margin: 0 0 0.8em;
+    }
+
+    h2 {
+      font-size: 1.45em;
+      line-height: 1.4;
+      margin: 1.8em 0 0.6em;
+    }
+
+    h3 {
+      font-size: 1.2em;
+      line-height: 1.45;
+      margin: 1.4em 0 0.5em;
+    }
+
+    p, ul, ol {
+      margin: 0 0 1.35em;
+    }
+
+    li {
+      margin-bottom: 0.5em;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.5em auto;
+      border-radius: 4px;
+    }
+
+    blockquote {
+      margin: 1.5em 0;
+      padding: 0.25em 0 0.25em 1.1em;
+      border-left: 3px solid var(--quote-border);
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      border-radius: 4px;
+    }
+
+    code {
+      padding: 0.15em 0.35em;
+      font-size: 0.88em;
+    }
+
+    pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin: 0 0 1.35em;
+    }
+
+    pre code {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2.2em 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5em 0;
+      font-size: 0.92em;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--surface-border);
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--surface);
+    }
+
+    @media print {
+      .theme-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="theme-bar">
+      <button id="theme-toggle" type="button" aria-label="Switch color theme">☀ Light</button>
+    </div>
+    {{ content }}
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+
+      function syncLabel() {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        btn.textContent = isLight ? '☾ Dark' : '☀ Light';
+        btn.setAttribute('aria-pressed', String(isLight));
+      }
+
+      btn.addEventListener('click', function () {
+        var nextLight = root.getAttribute('data-theme') !== 'light';
+        if (nextLight) {
+          root.setAttribute('data-theme', 'light');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('theme', nextLight ? 'light' : 'dark');
+        } catch (e) {}
+        syncLabel();
+      });
+
+      syncLabel();
+    })();
+  </script>
+</body>
+</html>
